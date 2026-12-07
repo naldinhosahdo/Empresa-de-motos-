@@ -973,6 +973,8 @@ function consultarCPF(tipo) {
     abrirUrl('https://pje-consulta.tjce.jus.br/pje1grau/ConsultaPublica/listView.seam');
   } else if (tipo === 'jfce') {
     abrirUrl('https://pje.jfce.jus.br/pje/ConsultaPublica/listView.seam');
+  } else if (tipo === 'sspdsce') {
+    abrirUrl('https://www.ce.gov.br/sspds/atestado-de-antecedentes-criminais/');
   } else {
     abrirUrl('https://www.gov.br/pf/pt-br/assuntos/antecedentes-criminais');
   }
@@ -983,7 +985,7 @@ function consultarCPF(tipo) {
   }
 }
 
-var CLIENTE_CHECK_TIPOS = ['pf', 'tjce', 'jfce', 'detran'];
+var CLIENTE_CHECK_TIPOS = ['pf', 'sspdsce', 'tjce', 'jfce', 'detran'];
 
 function setCheckCliente(tipo, valor) {
   var hidden = document.getElementById('cliente-check-' + tipo);
@@ -1520,7 +1522,8 @@ async function submitCliente(e) {
     check_pf:     document.getElementById('cliente-check-pf').value || null,
     check_tjce:   document.getElementById('cliente-check-tjce').value || null,
     check_jfce:   document.getElementById('cliente-check-jfce').value || null,
-    check_detran: document.getElementById('cliente-check-detran').value || null
+    check_detran: document.getElementById('cliente-check-detran').value || null,
+    check_sspdsce: document.getElementById('cliente-check-sspdsce').value || null
   };
   var result = id
     ? await db.from('clientes').update(cl).eq('id', id)
