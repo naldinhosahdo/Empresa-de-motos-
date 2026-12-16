@@ -379,7 +379,7 @@
   <div class="modal">
     <div class="modal-header">
       <h3 id="modal-cliente-title">Novo Cliente</h3>
-      <button class="modal-close" onclick="closeModal('modal-cliente')">&times;</button>
+      <button class="modal-close" onclick="fecharModalCliente()">&times;</button>
     </div>
     <form id="form-cliente" onsubmit="submitCliente(event)">
       <input type="hidden" id="cliente-id">
@@ -459,7 +459,7 @@
         <textarea id="cliente-obs" rows="2" placeholder="Observações sobre o cliente..."></textarea>
       </div>
       <div class="modal-actions">
-        <button type="button" class="btn btn-secondary" onclick="closeModal('modal-cliente')">Cancelar</button>
+        <button type="button" class="btn btn-secondary" onclick="fecharModalCliente()">Cancelar</button>
         <button type="submit" class="btn btn-primary">Salvar</button>
       </div>
     </form>
@@ -1153,7 +1153,7 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/tesseract.js@4/dist/tesseract.min.js"></script>
-<script src="app.js?v=335"></script>
+<script src="app.js?v=336"></script>
 <script>
   if ('serviceWorker' in navigator) {
     navigator.serviceWorker.register('/Empresa-de-motos-/sw.js');

@@ -661,6 +661,16 @@ function abrirContratosVencer() {
 }
 
 window.addEventListener('popstate', function(e) {
+  if (_clienteModalHistAtiva) {
+    _clienteModalHistAtiva = false;
+    var sair = confirm('Deseja realmente sair? Os dados não serão salvos.');
+    if (sair) {
+      closeModal('modal-cliente');
+    } else {
+      abrirHistoricoModalCliente();
+    }
+    return;
+  }
   var section = (e.state && e.state.section) || 'dashboard';
   showSection(section, false);
 });
@@ -693,7 +703,9 @@ function closeModal(id) { document.getElementById(id).classList.remove('open'); 
 
 document.querySelectorAll('.modal-overlay').forEach(function(overlay) {
   overlay.addEventListener('click', function(e) {
-    if (e.target === overlay) overlay.classList.remove('open');
+    if (e.target !== overlay) return;
+    if (overlay.id === 'modal-cliente') { fecharModalCliente(); return; }
+    overlay.classList.remove('open');
   });
 });
 
@@ -1009,12 +1021,28 @@ function resetChecksCliente() {
   });
 }
 
+var _clienteModalHistAtiva = false;
+
+function abrirHistoricoModalCliente() {
+  history.pushState({ section: 'clientes', clienteModal: true }, '', location.hash || '#clientes');
+  _clienteModalHistAtiva = true;
+}
+
+function fecharModalCliente() {
+  closeModal('modal-cliente');
+  if (_clienteModalHistAtiva) {
+    _clienteModalHistAtiva = false;
+    history.back();
+  }
+}
+
 function openNewCliente() {
   document.getElementById('form-cliente').reset();
   document.getElementById('cliente-id').value = '';
   resetChecksCliente();
   document.getElementById('modal-cliente-title').textContent = 'Novo Cliente';
   openModal('modal-cliente');
+  abrirHistoricoModalCliente();
 }
 
 async function editCliente(id) {
@@ -1033,6 +1061,7 @@ async function editCliente(id) {
   });
   document.getElementById('modal-cliente-title').textContent = 'Editar Cliente';
   openModal('modal-cliente');
+  abrirHistoricoModalCliente();
 }
 
 async function extractTextFromPDF(file) {
@@ -1529,7 +1558,7 @@ async function submitCliente(e) {
     ? await db.from('clientes').update(cl).eq('id', id)
     : await db.from('clientes').insert(cl);
   if (result.error) { alert('Erro ao salvar: ' + result.error.message); return; }
-  closeModal('modal-cliente');
+  fecharModalCliente();
   renderClientes();
   populateClienteSelect();
 }
